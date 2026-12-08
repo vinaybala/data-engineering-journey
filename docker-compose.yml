@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:54334554"
+      - "5432:5433"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

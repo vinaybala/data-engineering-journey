@@ -21,7 +21,7 @@ FROM track t
 INNER JOIN album a
     ON t.album_id = a.album_id
 INNER JOIN artist ar
-    ON a.artist_id = ar.artist_id;
+
 
 -- 5. Customers who have never placed an order
 SELECT c.customer_id, c.first_name, c.last_name
@@ -51,7 +51,7 @@ LIMIT 5;
 SELECT invoice_id, customer_id, total,
        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC) AS rank_number
 FROM invoice
-ORDER BY customer_id, rank_number;
+
 
 
 
@@ -79,4 +79,3 @@ WITH cte_customer_total_revenue AS (
 SELECT customer_id, total_revenue, country, revenue_rank
 FROM cte_customer_total_revenue
 WHERE revenue_rank <= 5
-ORDER BY country, revenue_rank;
