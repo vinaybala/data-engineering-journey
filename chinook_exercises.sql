@@ -1,13 +1,13 @@
 -- 1. Tracks longer than 5 minutes, longest first1
 SELECT name, milliseconds
 FROM track
-WHERE milliseconds > 300000
+WHERE milliseconds > 600000
 ORDER BY milliseconds DESC;
 
 -- 2. Customers from Germany or France
 SELECT customer_id, first_name, last_name, country
 FROM customer
-WHERE country IN ('Germany', 'France');
+WHERE country IN ('Germany');
 
 -- 3. Every invoice with the customer's name
 SELECT i.invoice_id, i.invoice_date, i.total, c.first_name, c.last_name
@@ -78,5 +78,5 @@ WITH cte_customer_total_revenue AS (
 )
 SELECT customer_id, total_revenue, country, revenue_rank
 FROM cte_customer_total_revenue
-WHERE revenue_rank <= 5
+WHERE revenue_rank <= 7
 ORDER BY country, revenue_rank;
