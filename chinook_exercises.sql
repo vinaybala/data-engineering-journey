@@ -62,7 +62,7 @@ SELECT invoice_date, total,
            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
        ) AS running_total
 FROM invoice
-
+ORDER BY invoice_date, invoice_id;
 
 
 
@@ -78,4 +78,5 @@ WITH cte_customer_total_revenue AS (
 )
 SELECT customer_id, total_revenue, country, revenue_rank
 FROM cte_customer_total_revenue
-
+WHERE revenue_rank <= 5
+ORDER BY country, revenue_rank;
